@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lumen Bible Chapter",
+  "type": "object",
+  "required": [
+    "translation",
+    "bookId",
+    "bookName",
+    "chapter",
+    "verses"
+  ],
+  "properties": {
+    "translation": {
+      "const": "RV1909"
+    },
+    "bookId": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{3}$"
+    },
+    "bookName": {
+      "type": "string"
+    },
+    "chapter": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "verses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "verse",
+          "text"
+        ],
+        "properties": {
+          "verse": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
