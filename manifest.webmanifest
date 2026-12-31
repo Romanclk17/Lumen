@@ -1,0 +1,19 @@
+{
+  "name": "Lumen — Biblia y estudio",
+  "short_name": "Lumen",
+  "description": "Lectura, reflexión y estudio bíblico.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf9f4",
+  "theme_color": "#102b36",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
