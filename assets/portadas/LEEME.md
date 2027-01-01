@@ -12,3 +12,9 @@ Para agregar una imagen:
 |---|---|---|
 | cruces-atardecer.jpg | Pexels (Pixabay), foto 70847 (recortada y reducida) | Licencia Pexels, uso gratuito |
 | amanecer.svg | Ilustración creada para Lumen | Propia del proyecto |
+| Biblia-atardeder.jpg | (completar) | (completar) |
+| Biblia-lectura.jpg | (completar) | (completar) |
+| Cruz-atardecer.jpg | (completar) | (completar) |
+| Cruz-montaña.jpg | (completar) | (completar) |
+| Oracion-paisaje.jpg | (completar) | (completar) |
+| Persona-con-Biblia.jpg | (completar) | (completar) |
