@@ -1,65 +1,83 @@
-# Lumen — Importador RV1909 (fase 1)
+# Lumen PWA — prototipo 0.1
 
-Este paquete prepara el proceso reproducible para convertir la fuente USFM de Reina-Valera 1909 a JSON ligero por libro y capítulo.
+Lumen es una PWA experimental, abierta y modular para lectura, reflexión y estudio bíblico.
 
-## Fuente oficial de datos
+## Qué incluye esta demo
 
-eBible.org identifica la RV1909 como dominio público y ofrece archivos fuente USFM/USFX:
-- Ficha: https://ebible.org/Bible/details.php?id=spaRV1909
-- USFM ZIP: https://ebible.org/Scriptures/spaRV1909_usfm.zip
-- Declaración de derechos: https://ebible.org/spaRV1909/copr.htm
+- Interfaz adaptable a móvil y escritorio.
+- Navegación inferior: Inicio, Biblia, Estudio y Biblioteca.
+- Selector con los 66 libros (índice de navegación).
+- Reina-Valera 1909 completa (66 libros), en un JSON por libro dentro de `data/rv1909/`.
+- Lectura en voz alta con SpeechSynthesis del dispositivo.
+- Devocional de ejemplo.
+- Búsqueda por palabra completa (sin distinguir tildes) o referencia en toda la Biblia.
+- Descarga opcional de la Biblia para leer sin conexión.
+- Guardado local de pasajes y progreso.
+- Tema oscuro.
+- Service Worker para cachear el shell y abrir la app sin conexión después de la primera visita.
 
-La fuente no se ha incluido en este ZIP. El entorno de creación no pudo descargarla por una limitación de conexión de red. El script permite descargarla desde una máquina con conexión o importar un ZIP descargado manualmente.
+## Lo que todavía NO incluye
 
-## Requisitos
+- Los 365 devocionales definitivos.
+- Comentarios, concordancia exhaustiva ni diccionario Vine.
+- Sincronización entre dispositivos o cuentas.
+- Paquetes de contenido descargables con gestor de almacenamiento.
+- Auditoría completa de accesibilidad y pruebas en navegadores/dispositivos reales.
 
-Python 3.9 o superior. No requiere paquetes externos.
+## Ejecutar localmente
 
-## Uso
+Los Service Workers requieren `localhost` o HTTPS. No abras `index.html` directamente con `file://`.
 
-Descarga automática:
+Con Python instalado:
+
 ```bash
-python tools/import_usfm.py --download --output build/rv1909
+python -m http.server 8080
 ```
 
-O descarga el ZIP desde el enlace de eBible.org y ejecutá:
-```bash
-python tools/import_usfm.py --zip spaRV1909_usfm.zip --output build/rv1909
-```
+Luego abrí `http://localhost:8080` en el navegador.
 
-También admite una carpeta ya descomprimida:
-```bash
-python tools/import_usfm.py --input ./fuente_usfm --output build/rv1909
-```
-
-La validación es estricta por defecto: comprueba los 66 libros y el número esperado de capítulos. Para inspeccionar una fuente parcial:
-```bash
-python tools/import_usfm.py --zip spaRV1909_usfm.zip --output build/rv1909 --allow-incomplete
-```
-
-## Salida
+## Estructura
 
 ```text
-build/rv1909/
-├── manifest.json
-├── ATTRIBUTION.txt
-└── books/
-    ├── GEN/
-    │   ├── 001.json
-    │   ├── 002.json
-    │   └── ...
-    ├── EXO/
-    └── ...
+lumen-pwa-prototype/
+├── index.html
+├── styles.css
+├── app.js
+├── sw.js
+├── manifest.webmanifest
+├── assets/
+│   └── icon.svg
+└── data/
+    └── README-data.md
 ```
 
-Cada capítulo queda como JSON compacto con referencias y texto de versículos. El manifiesto registra procedencia, licencia, conteos, SHA-256 por capítulo y resultado de validación.
+## Arquitectura técnica acordada
 
-## Pruebas
+- Aplicación: HTML/CSS/JavaScript modular como base liviana.
+- Estrategia híbrida: añadir TypeScript o framework solo donde aporte valor.
+- Offline: Service Worker + Cache Storage para el shell; IndexedDB para paquetes bíblicos, índices y datos personales.
+- Datos: paquetes independientes versionados, con manifiestos y licencias.
+- Búsqueda: índice local; evaluar SQLite/WASM solo si el tamaño y rendimiento lo justifican.
+- Publicación: GitHub para código y datos abiertos; GitHub Pages puede alojar la PWA estática.
 
-```bash
-python -m unittest discover -s tests -v
-```
+## Licencias y fuentes
 
-## Nota de calidad
+La ficha de eBible.org identifica Reina-Valera 1909 como dominio público:
+https://ebible.org/spaRV1909/copyright.htm
 
-El parser cubre marcadores USFM habituales, conserva los identificadores de versículo y elimina bloques de notas al pie/referencias cruzadas. Antes de publicar el paquete completo, hay que revisar los informes de validación y hacer comparación textual por muestreo contra la fuente. El importador no debe considerarse una edición crítica ni una corrección del texto.
+La ficha de descarga y formatos:
+https://ebible.org/Bible/details.php?id=spaRV1909
+
+La fuente se debe volver a verificar y documentar al preparar el paquete completo. No asumir que todos los comentarios, diccionarios, audios o traducciones de terceros son reutilizables por el solo hecho de estar disponibles gratuitamente.
+
+## Próximos hitos
+
+1. Resúmenes editoriales de los 66 libros.
+2. Gestor de paquetes offline (descargar, actualizar, borrar y mostrar tamaño).
+3. Devocionales originales, con calendario 365 días.
+4. Comentarios y léxicos con licencias compatibles.
+5. Índice de concordancia y referencias cruzadas.
+
+## Portadas
+
+Las imágenes de la pantalla principal están en `assets/portadas/` (ver su `LEEME.md`).
