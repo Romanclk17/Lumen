@@ -9,68 +9,48 @@
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <title>Lumen — Biblia y estudio</title>
+  <meta name="claude:search" content="Lumen es una aplicación cristiana para leer la Biblia Reina-Valera 1909 completa, buscar palabras y referencias, guardar pasajes y leer un devocional de ejemplo.">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Lumen, inicio" data-nav="home">
-        <span class="brand-mark">✦</span>
-        <span><strong>Lumen</strong><small>LECTURA · REFLEXIÓN · ESTUDIO</small></span>
+                <span><strong>Lumen</strong><small>LECTURA · REFLEXIÓN · ESTUDIO</small></span>
       </a>
       <div class="top-actions">
         <span id="connection" class="connection"><i></i> <span>Conectado</span></span>
-        <button class="icon-button" id="theme-toggle" aria-label="Cambiar tema" title="Cambiar tema">◐</button>
+        <button class="icon-button" id="theme-toggle" aria-label="Cambiar tema" title="Cambiar tema"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
       </div>
     </header>
 
     <main id="main-content">
       <section class="view active" id="view-home">
-        <div class="welcome-row">
-          <div>
-            <p class="eyebrow" id="today-label">TU ESPACIO DE CADA DÍA</p>
-            <h1>Un momento para<br><em>la Palabra.</em></h1>
-            <p class="lead">Leé, reflexioná y profundizá a tu ritmo.</p>
-          </div>
-          <div class="sun-art" aria-hidden="true"><span>✦</span></div>
-        </div>
-        <article class="daily-card">
-          <div class="daily-image">
-            <div class="image-glow"></div>
-            <span class="image-caption">DEVOCIONAL · DÍA 001</span>
-          </div>
-          <div class="daily-body">
-            <p class="eyebrow">PARA HOY</p>
-            <h2>Comenzar desde la confianza</h2>
-            <p>La fe también se construye en los pasos pequeños: volver a la Palabra, escuchar y confiar.</p>
-            <div class="card-bottom">
-              <span class="muted">Lectura: Proverbios 3:5–6</span>
-              <button class="text-button" data-nav="devotional">Leer reflexión <b>→</b></button>
-            </div>
-          </div>
-        </article>
-        <div class="section-heading"><div><p class="eyebrow">EXPLORÁ LUMEN</p><h2>¿Qué necesitás hoy?</h2></div></div>
+        <p class="eyebrow" id="today-label">TU ESPACIO DE CADA DÍA</p>
+        <h1>Un momento para <em>la Palabra</em></h1>
+        <p class="lead">Hay una oportunidad de volver a comenzar cada día.</p>
+        <img class="hero" src="./assets/amanecer.svg" alt="Biblia abierta frente a un amanecer entre montañas">
+        <button class="daily-card" data-nav="devotional"><strong>Devocional del día</strong><span>Comenzar desde la confianza · Proverbios 3:5–6</span><b>Leer reflexión <i>→</i></b></button>
         <div class="quick-grid">
-          <button class="quick-card" data-nav="bible"><span class="quick-icon">▤</span><strong>Mi Biblia</strong><small>Leer y escuchar</small><b>↗</b></button>
-          <button class="quick-card" data-nav="study"><span class="quick-icon">⌕</span><strong>Estudio</strong><small>Buscar y comprender</small><b>↗</b></button>
-          <button class="quick-card" data-nav="library"><span class="quick-icon">▧</span><strong>Mi biblioteca</strong><small>Notas y guardados</small><b>↗</b></button>
-          <button class="quick-card" data-nav="devotional"><span class="quick-icon">✧</span><strong>Devocional</strong><small>Una reflexión diaria</small><b>↗</b></button>
+          <button class="quick-card" data-nav="bible"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-1v13c4-1 7-.5 9 1 2-1.5 5-2 9-1V5c-4-1-7-.5-9 1zm0 0v13"/></svg><strong>Mi Biblia</strong><small>Leer y escuchar</small></button>
+          <button class="quick-card" data-nav="study"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zm4 2.5V16c3 3 9 3 12 0v-4.5"/></svg><strong>Estudio</strong><small>Profundizar la Palabra</small></button>
         </div>
-        <aside class="quote-strip"><span>“</span><p>Tu palabra es una lámpara a mis pies, y una lumbrera a mi camino.</p><small>SALMOS 119:105 · RV1909</small></aside>
+        <aside class="verse-day"><span>Versículo del día</span><p>Lámpara es á mis pies tu palabra, y lumbrera á mi camino.</p><small>Salmos 119:105 · RV1909</small></aside>
       </section>
 
       <section class="view" id="view-bible">
-        <div class="page-heading"><p class="eyebrow">LECTURA BÍBLICA</p><h1>Mi Biblia</h1><p class="lead">Una primera muestra de la Reina-Valera 1909.</p></div>
+        <div class="page-heading"><p class="eyebrow">LECTURA BÍBLICA</p><h1>Mi Biblia</h1><p class="lead">Reina-Valera 1909 completa.</p></div>
         <div class="reader-controls">
           <label>Libro<select id="book-select"></select></label>
-          <label>Capítulo<select id="chapter-select"><option value="1">1</option></select></label>
+          <label>Capítulo<select id="chapter-select"></select></label>
           <span class="version-pill">RV1909</span>
         </div>
         <article class="reader-card">
-          <div class="reader-title"><div><p class="eyebrow">ANTIGUO TESTAMENTO</p><h2 id="chapter-title">Génesis 1</h2></div><button id="read-aloud" class="round-action" title="Leer pasaje">▶</button></div>
+          <div class="reader-title"><div><p class="eyebrow" id="testament-label">ANTIGUO TESTAMENTO</p><h2 id="chapter-title">Génesis 1</h2></div><button id="read-aloud" class="round-action" title="Leer pasaje">▶</button></div>
           <div id="verses" class="verses"></div>
-          <p class="data-note" id="reader-note">Contenido de demostración. La edición completa se incorporará como paquete de datos descargable.</p>
+          <div class="chapter-nav"><button id="prev-chapter" class="soft-button">← Anterior</button><button id="next-chapter" class="soft-button">Siguiente →</button></div>
+          <p class="data-note">Reina-Valera 1909 · Dominio público · Fuente: eBible.org</p>
         </article>
-        <div class="reader-tools"><button id="font-down" class="soft-button">A−</button><button id="font-up" class="soft-button">A+</button><button id="save-passage" class="soft-button">☆ Guardar pasaje</button></div>
+        <div class="reader-tools"><button id="font-down" class="soft-button">A−</button><button id="font-up" class="soft-button">A+</button><button id="save-passage" class="soft-button">Guardar pasaje</button></div>
       </section>
 
       <section class="view" id="view-devotional">
@@ -87,19 +67,20 @@
           <div class="reflection-question"><b>Para meditar</b><p>¿En qué área de mi vida necesito aprender a confiar más y actuar con sabiduría?</p></div>
           <h3>Oración sugerida</h3>
           <p>Señor, ayudame a buscar tu sabiduría y a caminar con confianza, humildad y amor. Amén.</p>
+          <button id="devotional-passage" class="text-button">Abrir Proverbios 3 →</button><br>
           <button id="complete-devotional" class="primary-button">Marcar como leído <span>✓</span></button>
         </article>
       </section>
 
       <section class="view" id="view-study">
         <div class="page-heading"><p class="eyebrow">COMPRENDER EN PROFUNDIDAD</p><h1>Estudio bíblico</h1><p class="lead">Herramientas conectadas al pasaje que estás leyendo.</p></div>
-        <div class="study-search"><span>⌕</span><input id="study-query" type="search" placeholder="Buscar palabra o referencia…" aria-label="Buscar palabra o referencia"><button id="search-button">Buscar</button></div>
-        <div id="search-results" class="search-results"><p class="muted">Probá buscar “principio”, “Dios” o “Juan 3:16” en los datos de muestra.</p></div>
+        <div class="study-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg><input id="study-query" type="search" placeholder="Buscar palabra o referencia…" aria-label="Buscar palabra o referencia"><button id="search-button">Buscar</button></div>
+        <div id="search-results" class="search-results"><p class="muted">Probá con “esperanza”, “Salmo 23” o “Juan 3:16”.</p></div>
         <div class="study-grid">
-          <article class="study-tile"><span>01</span><div class="tile-icon">▤</div><h3>Resúmenes por libro</h3><p>Autoría, contexto, estructura, temas y pasajes clave.</p><small>66 fichas previstas</small></article>
-          <article class="study-tile"><span>02</span><div class="tile-icon">☷</div><h3>Comentarios</h3><p>Explicaciones por pasaje, contexto y referencias.</p><small>Módulo en planificación</small></article>
-          <article class="study-tile"><span>03</span><div class="tile-icon">⌕</div><h3>Concordancia</h3><p>Apariciones, formas y referencias de cada término.</p><small>Índice local futuro</small></article>
-          <article class="study-tile"><span>04</span><div class="tile-icon">α</div><h3>Diccionario</h3><p>Hebreo, arameo y griego; lemas y definiciones.</p><small>Fuentes con licencia</small></article>
+          <article class="study-tile"><span>01</span><div class="tile-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-1v13c4-1 7-.5 9 1 2-1.5 5-2 9-1V5c-4-1-7-.5-9 1zm0 0v13"/></svg></div><h3>Resúmenes por libro</h3><p>Autoría, contexto, estructura, temas y pasajes clave.</p><small>66 fichas previstas</small></article>
+          <article class="study-tile"><span>02</span><div class="tile-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></div><h3>Comentarios</h3><p>Explicaciones por pasaje, contexto y referencias.</p><small>Módulo en planificación</small></article>
+          <article class="study-tile"><span>03</span><div class="tile-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg></div><h3>Concordancia</h3><p>Apariciones, formas y referencias de cada término.</p><small>Índice local futuro</small></article>
+          <article class="study-tile"><span>04</span><div class="tile-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zm4 2.5V16c3 3 9 3 12 0v-4.5"/></svg></div><h3>Diccionario</h3><p>Hebreo, arameo y griego; lemas y definiciones.</p><small>Fuentes con licencia</small></article>
         </div>
         <article class="summary-preview">
           <div><p class="eyebrow">FICHA DE LIBRO · EJEMPLO</p><h2>Génesis</h2><p>El primer libro del Pentateuco presenta los comienzos: la creación, la humanidad, el pecado y las promesas de Dios a los patriarcas.</p><button class="text-button" id="open-summary">Ver resumen de muestra →</button></div>
@@ -110,17 +91,18 @@
       <section class="view" id="view-library">
         <div class="page-heading"><p class="eyebrow">TU ESPACIO PERSONAL</p><h1>Mi biblioteca</h1><p class="lead">Tus lecturas, notas y pasajes guardados en este dispositivo.</p></div>
         <div class="library-stats"><div><b id="saved-count">0</b><span>Pasajes guardados</span></div><div><b id="read-count">0</b><span>Días completados</span></div></div>
-        <article class="library-card"><div class="tile-icon">☆</div><div><h3>Pasajes guardados</h3><p id="saved-list" class="muted">Todavía no guardaste pasajes.</p></div></article>
-        <article class="library-card"><div class="tile-icon">✎</div><div><h3>Notas personales</h3><p class="muted">En la siguiente iteración agregaremos notas vinculadas a libro, capítulo y versículo.</p></div></article>
+        <article class="library-card"><div class="tile-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg></div><div><h3>Pasajes guardados</h3><p id="saved-list" class="muted">Todavía no guardaste pasajes.</p></div></article>
+        <article class="library-card"><div class="tile-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></div><div><h3>Notas personales</h3><p class="muted">En la siguiente iteración agregaremos notas vinculadas a libro, capítulo y versículo.</p></div></article>
+        <article class="library-card" id="offline-card" hidden><div class="tile-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5l5 5 5-5M5 20h14"/></svg></div><div><h3>Leer sin conexión</h3><p class="muted" id="download-status">Guardá la Biblia completa en este dispositivo (unos 4 MB).</p><button id="download-bible" class="primary-button">Descargar Biblia</button></div></article>
         <p class="data-note">Los datos personales de esta demo se guardan localmente en el navegador. No se envían a un servidor.</p>
       </section>
     </main>
 
     <nav class="bottom-nav" aria-label="Navegación principal">
-      <button class="nav-item active" data-nav="home"><span>⌂</span><small>Inicio</small></button>
-      <button class="nav-item" data-nav="bible"><span>▤</span><small>Biblia</small></button>
-      <button class="nav-item" data-nav="study"><span>⌕</span><small>Estudio</small></button>
-      <button class="nav-item" data-nav="library"><span>▧</span><small>Biblioteca</small></button>
+      <button class="nav-item active" data-nav="home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg><small>Inicio</small></button>
+      <button class="nav-item" data-nav="bible"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-9-1v13c4-1 7-.5 9 1 2-1.5 5-2 9-1V5c-4-1-7-.5-9 1zm0 0v13"/></svg><small>Biblia</small></button>
+      <button class="nav-item" data-nav="study"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zm4 2.5V16c3 3 9 3 12 0v-4.5"/></svg><small>Estudio</small></button>
+      <button class="nav-item" data-nav="library"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><small>Biblioteca</small></button>
     </nav>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>

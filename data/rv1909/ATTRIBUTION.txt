@@ -1,0 +1,4 @@
+Santa Biblia — Reina Valera 1909 (RV1909)
+Fuente: eBible.org — https://ebible.org/Bible/details.php?id=spaRV1909
+Declaración de derechos: Dominio Público — https://ebible.org/spaRV1909/copr.htm
+Importación: USFM convertido a JSON por Lumen. El texto no se ha modernizado ni corregido.\n

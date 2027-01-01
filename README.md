@@ -7,17 +7,17 @@ Lumen es una PWA experimental, abierta y modular para lectura, reflexión y estu
 - Interfaz adaptable a móvil y escritorio.
 - Navegación inferior: Inicio, Biblia, Estudio y Biblioteca.
 - Selector con los 66 libros (índice de navegación).
-- Muestra parcial de RV1909 en Génesis 1, Salmos 1 y Juan 3:16.
+- Reina-Valera 1909 completa (66 libros), en un JSON por libro dentro de `data/rv1909/`.
 - Lectura en voz alta con SpeechSynthesis del dispositivo.
 - Devocional de ejemplo.
-- Búsqueda sobre un pequeño conjunto de demostración.
+- Búsqueda por palabra completa (sin distinguir tildes) o referencia en toda la Biblia.
+- Descarga opcional de la Biblia para leer sin conexión.
 - Guardado local de pasajes y progreso.
 - Tema oscuro.
 - Service Worker para cachear el shell y abrir la app sin conexión después de la primera visita.
 
 ## Lo que todavía NO incluye
 
-- La Biblia RV1909 completa.
 - Los 365 devocionales definitivos.
 - Comentarios, concordancia exhaustiva ni diccionario Vine.
 - Sincronización entre dispositivos o cuentas.
@@ -72,9 +72,8 @@ La fuente se debe volver a verificar y documentar al preparar el paquete complet
 
 ## Próximos hitos
 
-1. Importador reproducible RV1909 (USFM/USX → JSON por libro/capítulo).
-2. Resúmenes editoriales de los 66 libros.
-3. Gestor de paquetes offline (descargar, actualizar, borrar y mostrar tamaño).
-4. Devocionales originales, con calendario 365 días.
-5. Comentarios y léxicos con licencias compatibles.
-6. Índice de concordancia y referencias cruzadas.
+1. Resúmenes editoriales de los 66 libros.
+2. Gestor de paquetes offline (descargar, actualizar, borrar y mostrar tamaño).
+3. Devocionales originales, con calendario 365 días.
+4. Comentarios y léxicos con licencias compatibles.
+5. Índice de concordancia y referencias cruzadas.
