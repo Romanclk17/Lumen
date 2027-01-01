@@ -40,7 +40,9 @@ h2{font-size:26px} h3{font-size:20px}
 .data-note{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 
 /* Inicio */
-.hero{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;margin:18px 0 12px;box-shadow:var(--shadow)}
+.hero{aspect-ratio:16/10;overflow:hidden;border-radius:18px;margin:18px 0 12px;background:var(--deep);box-shadow:var(--shadow)}
+.hero img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s ease,transform 2.4s ease-out}
+.hero img.loaded{opacity:1;transform:none}
 .daily-card{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;border:0;border-radius:16px;padding:20px;background:var(--teal);color:#fff;transition:.2s}
 .daily-card strong{font:500 24px var(--serif)}
 .daily-card span{font-size:14px}
@@ -48,12 +50,15 @@ h2{font-size:26px} h3{font-size:20px}
 .daily-card i{font-style:normal}
 .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .quick-card,.study-tile,.library-card,.reader-card,.devotional-sheet,.summary-preview{background:var(--card);border:1px solid var(--line);border-radius:16px}
-.quick-card{text-align:left;padding:16px;color:var(--ink);transition:.2s}
+.section-heading{margin:28px 0 0}
+.quick-card{position:relative;min-height:128px;text-align:left;padding:16px;color:var(--ink);transition:.2s}
 .quick-card .icon{color:var(--accent);margin-bottom:10px}
 .quick-card strong,.quick-card small{display:block}
 .quick-card strong{font:500 20px var(--serif)}
 .quick-card small{font-size:13px;color:var(--muted)}
 .quick-card:hover,.daily-card:hover,.study-tile:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.quick-card>b{position:absolute;right:16px;top:14px;color:var(--coral);transition:transform .2s}
+.quick-card:hover>b{transform:translate(3px,-3px)}
 .verse-day{margin-top:24px;padding:20px 0;border-block:1px solid var(--line)}
 .verse-day span{font-size:13px;font-weight:600;color:var(--accent)}
 .verse-day p{margin:8px 0;font:italic 23px/1.45 var(--serif)}
@@ -129,4 +134,16 @@ h2{font-size:26px} h3{font-size:20px}
 .nav-item.active .icon{stroke-width:2.3}
 .toast{position:fixed;z-index:20;bottom:90px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;width:max-content;max-width:90%;padding:12px 16px;border-radius:12px;background:var(--deep);color:#f2ebdd;font-size:14px;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* Transiciones de pantallas y tarjetas */
+.view.active{animation:fade .3s ease}
+.view.active>*{animation:rise .45s ease both}
+.view.active>:nth-child(2){animation-delay:.04s}.view.active>:nth-child(3){animation-delay:.08s}.view.active>:nth-child(4){animation-delay:.12s}
+.view.active>:nth-child(5){animation-delay:.16s}.view.active>:nth-child(6){animation-delay:.2s}.view.active>:nth-child(n+7){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+button{transition:transform .15s ease,box-shadow .2s ease,background-color .25s ease}
+button:active:not(:disabled){transform:scale(.97)}
+.nav-item .icon{transition:transform .25s ease}
+.nav-item.active .icon{transform:translateY(-2px) scale(1.1)}
+body,.quick-card,.reader-card,.bottom-nav{transition:background-color .3s ease,color .3s ease}
+.quick-card{transition:transform .2s ease,box-shadow .2s ease,background-color .3s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

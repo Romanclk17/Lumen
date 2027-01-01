@@ -16,5 +16,8 @@ class ImportTests(unittest.TestCase):
     def test_inline_markers(self):
         self.assertEqual(clean_inline("Dijo \\add Dios\\add* y hubo luz."),"Dijo Dios y hubo luz.")
 
+    def test_nested_markers(self):
+        self.assertEqual(clean_inline("La gloria \\+w de su vestido\\+w* son."),"La gloria de su vestido son.")
+
 if __name__ == "__main__":
     unittest.main()

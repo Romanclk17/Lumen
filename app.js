@@ -222,6 +222,22 @@ $("#download-bible").addEventListener("click",async()=>{
   }
 });
 
+// ---------- Portada: una imagen distinta en cada apertura ----------
+(async()=>{
+  const img=$("#hero-image"), folder="./assets/portadas/";
+  const show=(src,alt)=>{img.onload=()=>img.classList.add("loaded");img.alt=alt;img.src=src};
+  const fallback=()=>{img.onerror=null;show(folder+"amanecer.svg","Amanecer entre montañas")};
+  img.onerror=fallback;
+  try{
+    const list=await (await fetch(folder+"portadas.json")).json();
+    const last=store.get("cover","");
+    const options=list.length>1?list.filter(p=>p.archivo!==last):list;
+    const pick=options[Math.floor(Math.random()*options.length)];
+    store.set("cover",pick.archivo);
+    show(folder+encodeURIComponent(pick.archivo),pick.descripcion);
+  }catch{fallback()}
+})();
+
 // ---------- Inicio ----------
 refreshLibrary();
 getJSON("index.json").then(list=>{

@@ -1,6 +1,6 @@
-const SHELL = "lumen-shell-v3";
+const SHELL = "lumen-shell-v4";
 const DATA = "lumen-data-rv1909-v1";
-const CORE = ["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/icon.svg","./assets/amanecer.svg","./data/rv1909/index.json"];
+const CORE = ["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/icon.svg","./assets/portadas/portadas.json","./assets/portadas/amanecer.svg","./assets/portadas/cruces-atardecer.jpg","./data/rv1909/index.json"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(SHELL).then(cache=>cache.addAll(CORE)));
   self.skipWaiting();

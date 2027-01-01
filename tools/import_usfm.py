@@ -34,7 +34,7 @@ BOOK_MAP = {x[0]: x for x in BOOKS}
 # USFM note blocks and milestones are omitted; character formatting markers are removed.
 NOTE_RE = re.compile(r"\\[fx]\b.*?\\[fx]\*", re.S)
 MILESTONE_RE = re.compile(r"\\zaln-s\b.*?\\\*|\\zaln-e\\\*", re.S)
-MARKER_RE = re.compile(r"\\[A-Za-z0-9]+\*?|\\\*")
+MARKER_RE = re.compile(r"\\\+?[A-Za-z0-9]+\*?|\\\*")
 WHITESPACE_RE = re.compile(r"\s+")
 
 def clean_inline(text: str) -> str:
@@ -197,9 +197,9 @@ def main():
     }
     (args.output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     (args.output / "ATTRIBUTION.txt").write_text(
-        "Santa Biblia — Reina Valera 1909 (RV1909)\\n"
-        "Fuente: eBible.org — https://ebible.org/Bible/details.php?id=spaRV1909\\n"
-        "Declaración de derechos: Dominio Público — https://ebible.org/spaRV1909/copr.htm\\n"
+        "Santa Biblia — Reina Valera 1909 (RV1909)\n"
+        "Fuente: eBible.org — https://ebible.org/Bible/details.php?id=spaRV1909\n"
+        "Declaración de derechos: Dominio Público — https://ebible.org/spaRV1909/copr.htm\n"
         "Importación: USFM convertido a JSON por Lumen. El texto no se ha modernizado ni corregido.\\n",
         encoding="utf-8"
     )
