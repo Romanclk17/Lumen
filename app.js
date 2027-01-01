@@ -10,6 +10,7 @@ const store = {
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2200)}
 
 function navigate(name){
+  if(name!=="study" && $("#view-study").classList.contains("active")) resetSearch();
   $$(".view").forEach(v=>v.classList.toggle("active",v.id===`view-${name}`));
   $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.nav===name));
   stopReading();
@@ -151,6 +152,13 @@ $("#devotional-passage").addEventListener("click",()=>goTo("PRO",3,5));
 function norm(s){return s.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u0302\u0308]/g,"").normalize("NFC").trim()}
 const MAX_RESULTS=100;
 let searchToken=0;
+const searchHint=$("#search-results").innerHTML;
+function resetSearch(clearInput=true){
+  searchToken++;   // descarta una búsqueda que todavía esté en curso
+  if(clearInput)$("#study-query").value="";
+  $("#search-results").innerHTML=searchHint;
+}
+$("#study-query").addEventListener("input",e=>{if(!e.target.value.trim())resetSearch(false)});
 async function search(){
   const token=++searchToken;
   const raw=$("#study-query").value.trim(), q=norm(raw), target=$("#search-results");
@@ -198,29 +206,70 @@ function updateConnection(){
 }
 window.addEventListener("online",updateConnection);window.addEventListener("offline",updateConnection);updateConnection();
 
-// ---------- Sin conexión ----------
+// ---------- Sin conexión: módulos descargables ----------
+// Para sumar un módulo (comentarios, diccionario…), agregalo a esta lista.
+// Si cambian sus datos, subí la versión del nombre "cache" para que se vuelva a ofrecer.
+const MODULES=[{
+  id:"rv1909", title:"Biblia Reina-Valera 1909", size:"unos 4 MB",
+  cache:"lumen-data-rv1909-v1",
+  files:()=>books.map(b=>DATA+b[0]+".json")   // index.json ya va con la app
+}];
+const downloading=new Set();
+async function missingFiles(mod){
+  const cache=await caches.open(mod.cache);
+  const found=await Promise.all(mod.files().map(f=>cache.match(f)));
+  return mod.files().filter((f,i)=>!found[i]);
+}
+function moduleRow(mod){
+  let row=$(`#module-${mod.id}`);
+  if(row)return row;
+  row=document.createElement("div");row.id=`module-${mod.id}`;row.className="module";
+  row.innerHTML=`<strong>${mod.title}</strong><p class="muted" role="status"></p><button class="primary-button" hidden></button>`;
+  row.querySelector("button").onclick=()=>downloadModule(mod);
+  $("#modules").append(row);
+  return row;
+}
+function paintModule(mod,text,action){
+  const row=moduleRow(mod), button=row.querySelector("button");
+  row.querySelector("p").textContent=text;
+  button.hidden=!action; button.textContent=action||"";
+}
+async function checkModules(){
+  if(!offlineReady||!books.length)return;
+  $("#offline-card").hidden=false;
+  for(const mod of MODULES){
+    if(downloading.has(mod.id))continue;
+    const missing=(await missingFiles(mod)).length, total=mod.files().length;
+    if(downloading.has(mod.id))continue;
+    if(!missing)paintModule(mod,"✓ Descargada. Disponible sin conexión.");
+    else if(missing<total)paintModule(mod,`Descarga incompleta: faltan ${missing} de ${total} archivos.`,"Completar descarga");
+    else paintModule(mod,`Sin descargar (${mod.size}).`,"Descargar");
+  }
+}
+async function downloadModule(mod){
+  downloading.add(mod.id);
+  try{
+    navigator.storage?.persist?.();   // pide que el navegador no borre lo descargado
+    const cache=await caches.open(mod.cache), pending=await missingFiles(mod);
+    for(let i=0;i<pending.length;i++){
+      paintModule(mod,`Descargando… ${i+1}/${pending.length}`);
+      await cache.add(pending[i]);
+    }
+    downloading.delete(mod.id);
+    await checkModules();
+  }catch{
+    downloading.delete(mod.id);
+    paintModule(mod,"No se pudo completar la descarga. Revisá la conexión.","Reintentar");
+  }
+}
+let offlineReady=false;
 try{
   if("serviceWorker" in navigator && location.protocol!=="file:"){
     navigator.serviceWorker.register("./sw.js").catch(()=>{});
-    navigator.serviceWorker.ready.then(()=>{$("#offline-card").hidden=false});
+    navigator.serviceWorker.ready.then(()=>{offlineReady=true;checkModules()});
   }
 }catch{}
-$("#download-bible").addEventListener("click",async()=>{
-  const button=$("#download-bible"), status=$("#download-status");
-  button.disabled=true;
-  try{
-    const data=await caches.open("lumen-data-rv1909-v1");
-    const files=["index.json",...books.map(b=>b[0]+".json")];
-    for(let i=0;i<files.length;i++){
-      await data.add(DATA+files[i]);
-      status.textContent=`Descargando… ${i+1}/${files.length}`;
-    }
-    status.textContent="Biblia completa disponible sin conexión.";
-  }catch{
-    status.textContent="No se pudo completar la descarga. Probá de nuevo.";
-    button.disabled=false;
-  }
-});
+$$('[data-nav="library"]').forEach(b=>b.addEventListener("click",checkModules));
 
 // ---------- Portada: una imagen distinta en cada apertura ----------
 (async()=>{
@@ -245,4 +294,5 @@ getJSON("index.json").then(list=>{
   books.forEach(([id,name])=>bookSelect.add(new Option(name,id)));
   const [id,chapter]=store.get("last",["GEN",1]);
   openPassage(id,chapter);
+  checkModules();
 }).catch(()=>{$("#verses").innerHTML='<p class="muted">No se pudo cargar la Biblia. Abrí la app desde un servidor (no con doble clic) y revisá la conexión.</p>'});
